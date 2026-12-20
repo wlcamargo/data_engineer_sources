@@ -89,6 +89,70 @@ def main():
         complaint_text="Produto veio com defeito e não consegui trocar na loja."
     )
 
+    insert_complaint(
+        collection,
+        branch="Filial Belo Horizonte",
+        person_name="Carlos Pereira",
+        email="carlos.pereira@email.com",
+        complaint_text="A entrega atrasou mais de uma semana e ninguém deu retorno."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Curitiba",
+        person_name="Ana Souza",
+        email="ana.souza@email.com",
+        complaint_text="Fui cobrada duas vezes no cartão pela mesma compra."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Porto Alegre",
+        person_name="Ricardo Santos",
+        email="ricardo.santos@email.com",
+        complaint_text="O preço no caixa estava diferente do anunciado na prateleira."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Salvador",
+        person_name="Fernanda Lima",
+        email="fernanda.lima@email.com",
+        complaint_text="Os funcionários foram mal-educados durante o atendimento."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Recife",
+        person_name="Paulo Costa",
+        email="paulo.costa@email.com",
+        complaint_text="O pedido chegou incompleto, faltando dois itens."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Brasília",
+        person_name="Juliana Almeida",
+        email="juliana.almeida@email.com",
+        complaint_text="Solicitei o reembolso há 30 dias e até agora não recebi."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial Fortaleza",
+        person_name="Marcos Rodrigues",
+        email="marcos.rodrigues@email.com",
+        complaint_text="A garantia não foi aceita mesmo estando dentro do prazo."
+    )
+
+    insert_complaint(
+        collection,
+        branch="Filial São Paulo",
+        person_name="Beatriz Carvalho",
+        email="beatriz.carvalho@email.com",
+        complaint_text="O site informava produto em estoque, mas na loja estava indisponível."
+    )
+
     client.close()
     print("Connection closed.")
 
