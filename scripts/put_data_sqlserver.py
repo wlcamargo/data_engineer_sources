@@ -14,7 +14,7 @@ DB_HOST = os.getenv("DB_HOST", "localhost")
 DB_PORT = os.getenv("DB_PORT", "1435")
 DB_USER = os.getenv("DB_USER", "sa")
 DB_PASSWORD = os.getenv("MSSQL_SA_PASSWORD")
-DB_NAME = os.getenv("DB_NAME", "master")
+TARGET_DB = "sales"
 
 if not DB_PASSWORD:
     raise SystemExit("MSSQL_SA_PASSWORD not defined in .env")
@@ -27,16 +27,26 @@ CUSTOMERS = ["Alice Johnson", "Bruno Costa", "Carla Souza", "Diego Lima", "Elena
 STATUSES = ["pending", "shipped", "delivered", "cancelled"]
 
 
-def get_connection():
+def get_connection(database: str, autocommit: bool = False):
     conn_str = (
         f"Driver={{{DB_DRIVER}}};"
         f"Server={DB_HOST},{DB_PORT};"
-        f"Database={DB_NAME};"
+        f"Database={database};"
         f"UID={DB_USER};"
         f"PWD={DB_PASSWORD};"
         f"TrustServerCertificate=yes;"
     )
-    return pyodbc.connect(conn_str, timeout=10)
+    return pyodbc.connect(conn_str, timeout=10, autocommit=autocommit)
+
+
+def ensure_database(name: str):
+    # CREATE DATABASE cannot run inside a transaction, so use autocommit on master
+    conn = get_connection("master", autocommit=True)
+    cursor = conn.cursor()
+    cursor.execute(f"IF DB_ID(N'{name}') IS NULL CREATE DATABASE [{name}]")
+    cursor.close()
+    conn.close()
+    print(f"Database '{name}' ready.")
 
 
 def generate_order(order_id: int):
@@ -53,9 +63,11 @@ def generate_order(order_id: int):
 
 
 def main():
-    conn = get_connection()
+    ensure_database(TARGET_DB)
+
+    conn = get_connection(TARGET_DB)
     cursor = conn.cursor()
-    print("Connected to SQL Server successfully.")
+    print(f"Connected to SQL Server database '{TARGET_DB}' successfully.")
 
     # Reset table for a clean, idempotent reload (dummy data only)
     cursor.execute(
